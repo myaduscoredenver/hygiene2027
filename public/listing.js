@@ -47,7 +47,8 @@ const listing = {
     {"src":"photos/white-shed.webp","alt":"White shed with red trim by the fence","group":"Exterior"},
     {"src":"photos/workshop-and-yard.webp","alt":"Workshop exterior and walkway through the yard","group":"Exterior","alsoIn":["Workshop"]},
     {"src":"photos/basement-glass-doors.webp","alt":"Basement room with wood-look flooring and glass doors","group":"Interiors"},
-    {"src":"photos/basement-wide.webp","alt":"Wide view of the basement and freestanding stove","group":"Interiors"}
+    {"src":"photos/basement-wide.webp","alt":"Wide view of the basement and freestanding stove","group":"Interiors"},
+    {src: 'photos/fire-pit-sunset.webp', alt: 'Fire pit at sunset with mountain views', group: 'Exterior'}
   ],
   // Use the tour provider's iframe src and optional full-screen share link.
   tour: null,            // {embed: 'https://my.matterport.com/show/?m=MODEL_ID', link: 'https://…'}
