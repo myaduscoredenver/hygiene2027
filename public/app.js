@@ -74,13 +74,15 @@ function renderImages(container, images) {
     };
   });
 }
-for (const group of ['All photos', ...new Set(listing.photos.map(photo => photo.group))]) {
+const galleryGroups = new Set([...listing.galleryGroups, ...listing.photos.map(photo => photo.group)]);
+for (const group of ['All photos', ...galleryGroups]) {
   const choice = add($('filters'),'button',group);
   choice.type = 'button';
   choice.setAttribute('aria-pressed','false');
   choice.onclick = () => {
     for (const button of $('filters').children) button.setAttribute('aria-pressed',String(button === choice));
-    const photos = group === 'All photos' ? listing.photos : listing.photos.filter(photo => photo.group === group);
+    const photos = group === 'All photos' ? listing.photos : listing.photos.filter(photo => photo.group === group || photo.alsoIn?.includes(group));
+    $('gallery-empty').hidden = photos.length > 0;
     $('photo-count').textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
     renderImages($('gallery'),photos);
   };
@@ -102,24 +104,35 @@ dialog.addEventListener('touchend', event => {
   if (Math.abs(distance) > 50) show(current + (distance < 0 ? 1 : -1));
 }, {passive:true});
 
-if (listing.tour?.embed) {
-  $('tour').hidden = false;
-  link(nav,'3D tour','#tour');
-  const frame = add($('tour-content'),'iframe');
-  frame.title = '3D tour of ' + listing.address;
+if (listing.floorPlans.length || listing.floorPlanPdf) {
+  $('plans').hidden = false;
+  link(nav, 'Floor Plan', '#plans');
+  if (listing.floorPlanPdf) {
+    const pdf = link($('plan-download'), 'Open floor plan PDF', listing.floorPlanPdf);
+    pdf.target = '_blank';
+    pdf.rel = 'noopener';
+  }
+  renderImages($('plan-list'), listing.floorPlans);
+}
+
+function renderEmbed(container, media, title, linkLabel, allow) {
+  if (!media?.embed) return;
+  container.replaceChildren();
+  const frame = add(container, 'iframe');
+  frame.title = title + ' of ' + listing.address;
   frame.loading = 'lazy';
   frame.allowFullscreen = true;
-  frame.allow = 'fullscreen; xr-spatial-tracking';
-  frame.src = listing.tour.embed;
-  const full = link($('tour-content'),'Open full-screen tour',listing.tour.link || listing.tour.embed);
+  frame.allow = allow;
+  frame.src = media.embed;
+  const full = link(container, linkLabel, media.link || media.embed);
   full.target = '_blank';
   full.rel = 'noopener';
 }
-if (listing.floorPlans.length) {
-  $('plans').hidden = false;
-  link(nav,'Floor plans','#plans');
-  renderImages($('plan-list'),listing.floorPlans);
-}
+link(nav, '3D Tour', '#tour');
+renderEmbed($('tour-content'), listing.tour, '3D Matterport Virtual Tour', 'Open full-screen tour', 'fullscreen; xr-spatial-tracking');
+link(nav, 'Aerial Video', '#aerial-video');
+renderEmbed($('aerial-content'), listing.aerialVideo, 'Aerial Video', 'Open aerial video', 'fullscreen; picture-in-picture');
+
 if (listing.documents.length) {
   $('documents').hidden = false;
   link(nav, 'Documents', '#documents');

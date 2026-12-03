@@ -7,7 +7,7 @@ const listing = {
   price: '',             // Example: '$850,000'
   status: '',            // Example: 'For sale' or 'Sold'
   mapQuery: '7794 Hygiene Rd, Longmont, CO 80503',
-  openHouses: [],         // Example: ['Saturday, March 6 · 11 a.m.–1 p.m.']
+  openHouses: ['Saturday, January 9, 2027 · 11 a.m.–2 p.m.'],
   facts: [
     ['1951', 'Year built'],
     ['Approx. 3,000 sq ft', 'Finished living area'],
@@ -19,6 +19,7 @@ const listing = {
     {name: 'Workshop', description: 'A dedicated outbuilding with space for projects and storage.'}
   ],
   // The first photo is the cover. Repeat group names to create gallery filters.
+  galleryGroups: ['Exterior', 'Interiors', 'Workshop', 'ADU', 'Garages', 'Aerial'],
   photos: [
     {src: 'photos/subject-9.jpg', alt: 'Farmhouse and yard', group: 'Exterior'},
     {src: 'photos/subject-8.jpg', alt: 'Living area with hardwood floors', group: 'Interiors'},
@@ -28,12 +29,17 @@ const listing = {
     {src: 'photos/subject-2.jpg', alt: 'Home from the driveway', group: 'Exterior'},
     {src: 'photos/subject-7.jpg', alt: 'Bathroom with double vanity', group: 'Interiors'},
     {src: 'photos/subject-4.jpg', alt: 'Side of the farmhouse', group: 'Exterior'},
-    {src: 'photos/subject-3.jpg', alt: 'Driveway and garage', group: 'Exterior'},
+    {src: 'photos/subject-3.jpg', alt: 'Driveway and garage', group: 'Exterior', alsoIn: ['Garages']},
     {src: 'photos/subject-1.jpg', alt: 'View across the grounds', group: 'Exterior'}
   ],
   // Use the tour provider's iframe src and optional full-screen share link.
   tour: null,            // {embed: 'https://my.matterport.com/show/?m=MODEL_ID', link: 'https://…'}
-  floorPlans: [],        // [{src: 'photos/main-floor.jpg', alt: 'Main floor'}]
+  aerialVideo: null,     // {embed: 'https://…', link: 'https://…'}
+  floorPlanPdf: 'photos/7794-hygiene-floor-plan.pdf',
+  floorPlans: [
+    {src: 'photos/hygiene-floor-plan-1.jpg', alt: 'Floor plan, page 1'},
+    {src: 'photos/hygiene-floor-plan-2.jpg', alt: 'Floor plan, page 2'}
+  ],
   documents: [],         // [{src: 'photos/floor-plans.pdf', label: 'Download floor plans (PDF)'}]
   agent: {
     name: 'James Taylor',
