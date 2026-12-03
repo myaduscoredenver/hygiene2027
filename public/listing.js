@@ -7,7 +7,7 @@ const listing = {
   description: [
     'Set on an acre near downtown Hygiene, this 1951 farmhouse offers 2,792 finished square feet with four bedrooms and two bathrooms in the main house. A brand-new roof and brand-new air conditioning are already in place. A separate 402-square-foot accessory dwelling unit (ADU) adds another living space on the property.',
     'A 1,164-square-foot workshop gives hobbyists room to spread out and take on bigger projects. The property also has a 582-square-foot three-car garage and a separate 321-square-foot detached garage, with room for vehicles, tools, and machinery. A shed and loafing shed provide additional covered space, and the gazebo is a spot to sit outside and enjoy the yard.',
-    'It’s a homestead with room to work, tinker, and spend time outside, close to downtown Hygiene and within easy reach of Longmont, Lyons, and Boulder. You get an acre of your own with shops, restaurants, and everyday amenities nearby.'
+    'Take in sweeping mountain views that include Longs Peak and the Flatirons. The property is close to downtown Hygiene and within easy reach of Longmont, Lyons, and Boulder. It’s a homestead with room to work, tinker, and spend time outdoors, with shops, restaurants, and everyday amenities nearby.'
   ],
   price: '',             // Example: '$850,000'
   status: '',            // Example: 'For sale' or 'Sold'
