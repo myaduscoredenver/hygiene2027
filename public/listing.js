@@ -35,7 +35,19 @@ const listing = {
     {src: 'photos/subject-7.jpg', alt: 'Bathroom with double vanity', group: 'Interiors'},
     {src: 'photos/subject-4.jpg', alt: 'Side of the farmhouse', group: 'Exterior'},
     {src: 'photos/subject-3.jpg', alt: 'Driveway and garage', group: 'Exterior', alsoIn: ['Garages']},
-    {src: 'photos/subject-1.jpg', alt: 'View across the grounds', group: 'Exterior'}
+    {src: 'photos/subject-1.jpg', alt: 'View across the grounds', group: 'Exterior'},
+    {"src":"photos/farmhouse-fall.webp","alt":"Farmhouse and covered porch framed by fall trees","group":"Exterior"},
+    {"src":"photos/porch-view.webp","alt":"View from the covered porch toward the yard","group":"Exterior"},
+    {"src":"photos/detached-garage.webp","alt":"Detached garage and yard at sunset","group":"Exterior","alsoIn":["Garages"]},
+    {"src":"photos/workshop-path.webp","alt":"Path alongside the workshop toward the farmhouse","group":"Exterior","alsoIn":["Workshop"]},
+    {"src":"photos/yard-tire-swing.webp","alt":"Tire swing and gazebo beneath mature trees","group":"Exterior"},
+    {"src":"photos/covered-porch.webp","alt":"Covered farmhouse porch and garden path","group":"Exterior"},
+    {"src":"photos/gazebo.webp","alt":"White gazebo set among mature trees","group":"Exterior"},
+    {"src":"photos/red-shed.webp","alt":"Red storage shed with white trim","group":"Exterior"},
+    {"src":"photos/white-shed.webp","alt":"White shed with red trim by the fence","group":"Exterior"},
+    {"src":"photos/workshop-and-yard.webp","alt":"Workshop exterior and walkway through the yard","group":"Exterior","alsoIn":["Workshop"]},
+    {"src":"photos/basement-glass-doors.webp","alt":"Basement room with wood-look flooring and glass doors","group":"Interiors"},
+    {"src":"photos/basement-wide.webp","alt":"Wide view of the basement and freestanding stove","group":"Interiors"}
   ],
   // Use the tour provider's iframe src and optional full-screen share link.
   tour: null,            // {embed: 'https://my.matterport.com/show/?m=MODEL_ID', link: 'https://…'}
