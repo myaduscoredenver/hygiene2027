@@ -14,8 +14,14 @@ const branded = new URLSearchParams(location.search).get('view') !== 'unbranded'
 const nav = document.querySelector('nav');
 document.title = listing.address;
 document.querySelectorAll('.address').forEach(node => node.textContent = listing.address);
-for (const key of ['address', 'location', 'headline', 'description', 'price', 'status']) {
+for (const key of ['address', 'location', 'headline', 'price', 'status']) {
   $(key).textContent = listing[key];
+}
+if (branded && listing.openHouseAnnouncement && listing.openHouses.length) {
+  add($('description'), 'p', listing.openHouseAnnouncement).className = 'open-house-announcement';
+}
+for (const paragraph of [listing.description].flat()) {
+  add($('description'), 'p', paragraph);
 }
 $('price').hidden = !listing.price;
 $('status').hidden = !listing.status;
@@ -66,6 +72,7 @@ function renderImages(container, images) {
     image.loading = 'lazy';
     button.onclick = () => {
       trigger = button;
+      dialog.classList.toggle('plan-viewer', container === $('plan-list'));
       collection = images;
       $('prev').hidden = $('next').hidden = collection.length < 2;
       show(index);
@@ -108,9 +115,8 @@ if (listing.floorPlans.length || listing.floorPlanPdf) {
   $('plans').hidden = false;
   link(nav, 'Floor Plan', '#plans');
   if (listing.floorPlanPdf) {
-    const pdf = link($('plan-download'), 'Open floor plan PDF', listing.floorPlanPdf);
-    pdf.target = '_blank';
-    pdf.rel = 'noopener';
+    const pdf = link($('plan-download'), 'Download floor plan (PDF)', listing.floorPlanPdf);
+    pdf.download = '';
   }
   renderImages($('plan-list'), listing.floorPlans);
 }
@@ -144,7 +150,7 @@ if (listing.documents.length) {
 }
 if (branded && listing.openHouses.length) {
   $('open-house').hidden = false;
-  link(nav, 'Open house', '#open-house');
+  link(nav, 'Open House', '#open-house');
   for (const time of listing.openHouses) add($('open-house-list'), 'li', time);
 }
 if (branded && listing.agent) {

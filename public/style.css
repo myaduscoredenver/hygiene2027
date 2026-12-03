@@ -12,3 +12,11 @@ dialog{border:0;background:#101712;color:white;padding:1rem;width:min(1050px,97v
 #price{font:1.7rem Georgia,serif;color:var(--ink)}
 #map,#document-list a,#tour-content>a{display:inline-block;text-underline-offset:.25em;padding-block:.3rem}
 #documents,#open-house,#plans,#tour{border-top:1px solid var(--line)}
+
+/* Give the single plan room to read, with a wider scrollable view on click. */
+#plan-list{display:block;max-width:560px}
+#plan-list .photo{width:100%;cursor:zoom-in}
+#plan-list .photo img{height:auto;aspect-ratio:auto}
+.plan-viewer figure{max-height:75dvh;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+.plan-viewer figure img{height:auto;min-width:min(720px,155vw)}
+#description .open-house-announcement{font-weight:700;color:var(--ink)}

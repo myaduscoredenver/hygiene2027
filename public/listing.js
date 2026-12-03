@@ -3,15 +3,20 @@ const listing = {
   address: '7794 Hygiene Road',
   location: 'Hygiene, Colorado',
   headline: 'A farmhouse in Hygiene',
-  description: 'A 1951 farmhouse, a separate living space, and a workshop share this property in Boulder County.',
+  openHouseAnnouncement: 'Open House Saturday January 9th 11am - 2pm!',
+  description: [
+    'Set on an acre near downtown Hygiene, this 1951 farmhouse offers 2,792 finished square feet with four bedrooms and two bathrooms in the main house. A brand-new roof and brand-new air conditioning are already in place. A separate 402-square-foot accessory dwelling unit (ADU) adds another living space on the property.',
+    'A 1,164-square-foot workshop gives hobbyists room to spread out and take on bigger projects. The property also has a 582-square-foot three-car garage and a separate 321-square-foot detached garage, with room for vehicles, tools, and machinery. A shed and loafing shed provide additional covered space, and the gazebo is a spot to sit outside and enjoy the yard.',
+    'It’s a homestead with room to work, tinker, and spend time outside, close to downtown Hygiene and within easy reach of Longmont, Lyons, and Boulder. You get an acre of your own with shops, restaurants, and everyday amenities nearby.'
+  ],
   price: '',             // Example: '$850,000'
   status: '',            // Example: 'For sale' or 'Sold'
   mapQuery: '7794 Hygiene Rd, Longmont, CO 80503',
   openHouses: ['Saturday, January 9, 2027 · 11 a.m.–2 p.m.'],
   facts: [
     ['1951', 'Year built'],
-    ['Approx. 3,000 sq ft', 'Finished living area'],
-    ['Approx. 1,800 sq ft', 'Workshop']
+    ['2,792 sq ft', 'Finished main house'],
+    ['1,164 sq ft', 'Workshop']
   ],
   spaces: [
     {name: 'Farmhouse', description: 'Explore the main home, from the hardwood-floored living area to the updated bathrooms.'},
@@ -37,8 +42,7 @@ const listing = {
   aerialVideo: null,     // {embed: 'https://…', link: 'https://…'}
   floorPlanPdf: 'photos/7794-hygiene-floor-plan.pdf',
   floorPlans: [
-    {src: 'photos/hygiene-floor-plan-1.jpg', alt: 'Floor plan, page 1'},
-    {src: 'photos/hygiene-floor-plan-2.jpg', alt: 'Floor plan, page 2'}
+    {src: 'photos/hygiene-floor-plan-1.jpg', alt: '7794 Hygiene Road floor plan'}
   ],
   documents: [],         // [{src: 'photos/floor-plans.pdf', label: 'Download floor plans (PDF)'}]
   agent: {
