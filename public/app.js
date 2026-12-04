@@ -168,6 +168,6 @@ if (branded && listing.agent) {
   }
   if (email) {
     const subject = encodeURIComponent('Showing inquiry: ' + listing.address);
-    link($('contact-links'), 'Email about a showing', 'mailto:' + email + '?subject=' + subject).className = 'button';
+    link($('contact-links'), email, 'mailto:' + email + '?subject=' + subject).className = 'button';
   }
 }
