@@ -48,7 +48,13 @@ const listing = {
     {"src":"photos/workshop-and-yard.webp","alt":"Workshop exterior and walkway through the yard","group":"Exterior","alsoIn":["Workshop"]},
     {"src":"photos/basement-glass-doors.webp","alt":"Basement room with wood-look flooring and glass doors","group":"Interiors"},
     {"src":"photos/basement-wide.webp","alt":"Wide view of the basement and freestanding stove","group":"Interiors"},
-    {src: 'photos/fire-pit-sunset.webp', alt: 'Fire pit at sunset with mountain views', group: 'Exterior'}
+    {src: 'photos/fire-pit-sunset.webp', alt: 'Fire pit at sunset with mountain views', group: 'Exterior'},
+    {"src":"photos/kitchen-counter.webp","alt":"Kitchen counter overlooking hardwood floors and white cabinets","group":"Interiors"},
+    {"src":"photos/kitchen-built-ins.webp","alt":"Built-in kitchen cabinets between two arched doorways","group":"Interiors"},
+    {"src":"photos/kitchen-window.webp","alt":"View through the kitchen window toward the driveway and garages","group":"Interiors","alsoIn":["Garages"]},
+    {"src":"photos/greenhouse-benches.webp","alt":"Glass greenhouse with planting benches along both sides","group":"Exterior"},
+    {"src":"photos/hygiene-barn-view.webp","alt":"Hygiene scenery with a red barn, white fences and mountains beyond","group":"Exterior"},
+    {"src":"photos/winter-foothills.webp","alt":"Snow-dusted foothills beyond an open field in Hygiene","group":"Exterior"}
   ],
   // Use the tour provider's iframe src and optional full-screen share link.
   tour: null,            // {embed: 'https://my.matterport.com/show/?m=MODEL_ID', link: 'https://…'}
